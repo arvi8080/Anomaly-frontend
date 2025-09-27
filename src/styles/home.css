@@ -1,0 +1,155 @@
+/* 🌈 Dark Animated Background */
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(270deg, #121212, #1d1d1d, #121212);
+  background-size: 600% 600%;
+  animation: gradientShift 20s ease infinite;
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.home-content {
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease-out;
+}
+
+.home-content.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-title {
+  font-weight: 700;
+  font-size: 3rem;
+  color: #90caf9; /* primary color */
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
+}
+
+.home-subtitle {
+  font-weight: 300;
+  margin-top: 20px;
+  font-size: 1.3rem;
+  color: #b3b3b3; /* secondary text */
+  line-height: 1.5;
+}
+
+/* Buttons */
+.home-button {
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  margin: 0 10px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.home-button.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Feature Cards */
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  color: #ffffff;
+  text-align: center;
+  padding: 30px 20px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.feature-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Testimonials Cards */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 15px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.testimonial-card.animate:nth-child(1) {
+  animation: slideInLeft 0.8s forwards;
+}
+.testimonial-card.animate:nth-child(2) {
+  animation: fadeInUp 0.8s forwards;
+}
+.testimonial-card.animate:nth-child(3) {
+  animation: slideInRight 0.8s forwards;
+}
+
+/* Section Titles */
+h2, h4 {
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Gradient Animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive Adjustments for tablets */
+@media (max-width: 768px) {
+  .home-title { font-size: 2.2rem; }
+  .home-subtitle { font-size: 1.1rem; }
+  .feature-card, .testimonial-card { min-height: 200px; padding: 25px 15px; }
+}
+
+/* Responsive Adjustments for small phones */
+@media (max-width: 480px) {
+  .home-title { font-size: 1.8rem; }
+  .home-subtitle { font-size: 1rem; }
+  .home-button { font-size: 1rem; padding: 10px 24px; margin: 5px 0; }
+  .feature-card, .testimonial-card { min-height: 180px; padding: 20px 12px; }
+}
